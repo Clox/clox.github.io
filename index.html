@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Testformulär</title>
+  <style>
+    body{font-family:system-ui,sans-serif;max-width:560px;margin:3rem auto;padding:0 1rem;line-height:1.5}
+    label{display:block;margin-top:1rem;font-weight:600}
+    input{display:block;width:100%;box-sizing:border-box;padding:.65rem;margin-top:.25rem;border:1px solid #aaa;border-radius:6px;font:inherit}
+    button{margin-top:1.5rem;padding:.7rem 1.2rem;border:0;border-radius:6px;background:#2059aa;color:white;font:inherit;cursor:pointer}
+    .notice{margin-top:1rem;color:#555}
+  </style>
+</head>
+<body>
+  <h1>Testformulär</h1>
+  <p>En testsida för att prova automatisk formulärifyllning. Använd bara påhittade uppgifter.</p>
+  <form id="test-form">
+    <label for="first-name">Förnamn</label>
+    <input id="first-name" name="fornamn" autocomplete="given-name">
+    <label for="last-name">Efternamn</label>
+    <input id="last-name" name="efternamn" autocomplete="family-name">
+    <label for="personal-number">Personnummer (testvärde)</label>
+    <input id="personal-number" name="personnummer" placeholder="ÅÅÅÅMMDD-XXXX">
+    <label for="email">E-post (testvärde)</label>
+    <input id="email" name="epost" type="email" autocomplete="email">
+    <button type="submit">Testa formuläret</button>
+  </form>
+  <p id="result" class="notice" role="status"></p>
+  <script>
+    document.querySelector('#test-form').addEventListener('submit', e => {
+      e.preventDefault();
+      document.querySelector('#result').textContent = 'Testet lyckades! Inga uppgifter har skickats eller sparats.';
+    });
+  </script>
+</body>
+</html>
